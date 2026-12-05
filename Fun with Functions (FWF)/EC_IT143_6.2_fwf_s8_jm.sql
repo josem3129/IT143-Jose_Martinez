@@ -1,7 +1,7 @@
--- Q: How to extract first name from Contact Name?
+-- Q: How to extract first name and last name from Contact Name?
 
 -- A: Well, here is your problem...
--- CustomerName = Alejandra Camino -> Alejandra
+-- ContactName = Alejandra Camino -> Alejandra Camino
 -- Google search "How to extract first name from combined name tsql stack overflow"
 -- https://stackoverflow.com/questions/5145791/extracting-first-name-and-last-name
 
@@ -9,7 +9,7 @@ SELECT t.CustomerID
      , t.CustomerName
      , t.ContactName
      , dbo.udf_parse_first_name(t.ContactName) AS ContactName_first_name
-     , '' AS ContactName_last_name -- How to extract last name from Contact Name?
+     , dbo.udf_parse_last_name(t.ContactName) AS ContactName_last_name
      , t.Address
      , t.City
      , t.Country

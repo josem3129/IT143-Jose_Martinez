@@ -1,0 +1,1 @@
+-- Q: How many pizza types are found?
